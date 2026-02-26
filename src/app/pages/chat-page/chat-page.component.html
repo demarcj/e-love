@@ -1,0 +1,17 @@
+<section class="chat-page">
+  <header>
+    <h1>Chat</h1>
+    <p>Conversation with Mia</p>
+  </header>
+
+  <div class="thread" aria-label="Conversation thread">
+    @for (message of thread; track message.id) {
+      <p class="bubble" [class.mine]="message.mine">{{ message.text }}</p>
+    }
+  </div>
+
+  <form class="composer" (submit)="$event.preventDefault()">
+    <input type="text" placeholder="Type a message..." aria-label="Message" />
+    <button type="submit">Send</button>
+  </form>
+</section>

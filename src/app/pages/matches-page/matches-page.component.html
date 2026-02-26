@@ -1,0 +1,18 @@
+<section class="matches-page">
+  <header>
+    <h1>Your Matches</h1>
+    <p>{{ matches.length }} people liked your vibe.</p>
+  </header>
+
+  <div class="match-grid">
+    @for (match of matches; track match.id) {
+      <article class="match-card">
+        <img [src]="match.imageUrl" [alt]="match.name" />
+        <div>
+          <h2>{{ match.name }}</h2>
+          <p>{{ match.status }}</p>
+        </div>
+      </article>
+    }
+  </div>
+</section>

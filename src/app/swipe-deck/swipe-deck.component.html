@@ -1,0 +1,50 @@
+<section class="swipe-page">
+  <header class="topbar">
+    <h1>e-love</h1>
+    <p>Use drag, buttons, or Arrow keys.</p>
+  </header>
+
+  <section class="deck-wrap" aria-label="Swipe deck">
+    @if (activeProfile(); as active) {
+      <div class="deck">
+        @for (profile of visibleProfiles(); track profile.id; let index = $index) {
+          <div
+            class="card-layer"
+            [class.top]="index === 0"
+            [class.second]="index === 1"
+            [class.third]="index === 2"
+            [style.transform]="index === 0 ? topCardTransform : null"
+            [class.out-left]="index === 0 && animatingDirection() === 'left'"
+            [class.out-right]="index === 0 && animatingDirection() === 'right'"
+            (pointerdown)="index === 0 && onPointerDown($event)"
+            (pointermove)="index === 0 && onPointerMove($event)"
+            (pointerup)="index === 0 && onPointerUp($event)"
+            (pointercancel)="index === 0 && onPointerUp($event)"
+          >
+            @if (index === 0 && badge(); as activeBadge) {
+              <span class="badge" [class.badge-like]="activeBadge === 'LIKE'" [class.badge-pass]="activeBadge === 'PASS'">
+                {{ activeBadge }}
+              </span>
+            }
+            <app-profile-card [profile]="profile" [compact]="index > 0" />
+          </div>
+        }
+      </div>
+
+      <div class="actions">
+        <button class="action pass" type="button" (click)="swipeLeft()" aria-label="Pass profile">Pass</button>
+        <button class="action like" type="button" (click)="swipeRight()" aria-label="Like profile">Like</button>
+      </div>
+
+      <p class="hint">
+        Showing <strong>{{ active.name }}</strong> from {{ active.location }}
+      </p>
+    } @else {
+      <div class="done-state">
+        <h2>No more profiles</h2>
+        <p>Likes: {{ likes() }} | Passes: {{ passes() }}</p>
+        <button type="button" (click)="restartDeck()">Start over</button>
+      </div>
+    }
+  </section>
+</section>

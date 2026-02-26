@@ -1,0 +1,74 @@
+.chat-page {
+  min-height: calc(100svh - 68px);
+  padding: 1rem 1rem 5.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  color: #f2f5ff;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(82, 190, 252, 0.28), transparent 40%),
+    linear-gradient(180deg, #12172a 0%, #090d18 100%);
+}
+
+header h1 {
+  margin: 0;
+}
+
+header p {
+  margin: 0.35rem 0 0;
+  color: rgba(242, 245, 255, 0.72);
+}
+
+.thread {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.35rem;
+}
+
+.bubble {
+  max-width: 78%;
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.85rem;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.bubble.mine {
+  margin-left: auto;
+  background: linear-gradient(90deg, #ff5f86 0%, #ff7b54 100%);
+  color: #fff;
+}
+
+.composer {
+  display: flex;
+  gap: 0.55rem;
+}
+
+.composer input {
+  flex: 1;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  padding: 0.75rem 0.95rem;
+}
+
+.composer input::placeholder {
+  color: rgba(242, 245, 255, 0.68);
+}
+
+.composer button {
+  border: 0;
+  border-radius: 999px;
+  padding: 0 1.1rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #52befc 0%, #6ef2d8 100%);
+}
+
+@media (min-width: 700px) {
+  .chat-page {
+    padding-inline: max(1rem, calc((100vw - 760px) / 2));
+  }
+}

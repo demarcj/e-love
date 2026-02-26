@@ -1,0 +1,46 @@
+<section class="profile-page">
+  <header>
+    <h1>Profile & Settings</h1>
+    <p>Tune your vibe and how people see you.</p>
+  </header>
+
+  <section class="card">
+    <h2>Profile</h2>
+
+    <label>
+      Name
+      <input type="text" [value]="name()" (input)="setName(nameInput.value)" #nameInput />
+    </label>
+
+    <label>
+      Age
+      <input type="number" min="18" max="100" [value]="age()" (input)="setAge(ageInput.value)" #ageInput />
+    </label>
+
+    <label>
+      Bio
+      <textarea rows="3" [value]="bio()" (input)="setBio(bioInput.value)" #bioInput></textarea>
+    </label>
+  </section>
+
+  <section class="card">
+    <h2>Preferences</h2>
+
+    <ul class="pref-list">
+      @for (item of preferences(); track item.key) {
+        <li>
+          <span>{{ item.label }}</span>
+          <button
+            type="button"
+            class="toggle"
+            [class.on]="item.enabled"
+            (click)="togglePreference(item.key)"
+            [attr.aria-pressed]="item.enabled"
+          >
+            {{ item.enabled ? 'On' : 'Off' }}
+          </button>
+        </li>
+      }
+    </ul>
+  </section>
+</section>

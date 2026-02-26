@@ -1,0 +1,179 @@
+:host {
+  display: block;
+}
+
+.swipe-page {
+  min-height: 100svh;
+  padding: 1rem 0.9rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(255, 122, 145, 0.34), transparent 42%),
+    radial-gradient(circle at 90% 12%, rgba(88, 179, 255, 0.3), transparent 35%),
+    linear-gradient(180deg, #0c1122 0%, #080b17 100%);
+  color: #eff2ff;
+}
+
+.topbar {
+  width: min(100%, 430px);
+  margin-bottom: 0.8rem;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: 0.04em;
+}
+
+.topbar p {
+  margin: 0.35rem 0 0;
+  color: rgba(239, 242, 255, 0.76);
+}
+
+.deck-wrap {
+  width: min(100%, 430px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.deck {
+  position: relative;
+  width: 100%;
+  height: min(72svh, 600px);
+}
+
+.card-layer {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  transition: transform 220ms ease;
+}
+
+.top {
+  z-index: 3;
+  cursor: grab;
+}
+
+.top:active {
+  cursor: grabbing;
+}
+
+.second {
+  z-index: 2;
+  transform: translateY(12px) scale(0.97);
+  opacity: 0.85;
+}
+
+.third {
+  z-index: 1;
+  transform: translateY(22px) scale(0.94);
+  opacity: 0.7;
+}
+
+.out-left {
+  transform: translate3d(-540px, -28px, 0) rotate(-20deg) !important;
+}
+
+.out-right {
+  transform: translate3d(540px, -28px, 0) rotate(20deg) !important;
+}
+
+.badge {
+  position: absolute;
+  top: 1.3rem;
+  z-index: 5;
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  border: 2px solid currentColor;
+  backdrop-filter: blur(3px);
+  background: rgba(10, 14, 31, 0.38);
+}
+
+.badge-like {
+  left: 1rem;
+  color: #72ffcc;
+  transform: rotate(-14deg);
+}
+
+.badge-pass {
+  right: 1rem;
+  color: #ff8398;
+  transform: rotate(14deg);
+}
+
+.actions {
+  margin-top: 1.3rem;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.action {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.9rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.action.pass {
+  background: #2a2f49;
+  color: #f6f8ff;
+}
+
+.action.like {
+  background: linear-gradient(90deg, #ff5f86 0%, #ff7b54 100%);
+  color: #fff;
+}
+
+.hint {
+  margin-top: 1rem;
+  color: rgba(239, 242, 255, 0.85);
+}
+
+.done-state {
+  width: 100%;
+  border-radius: 1.3rem;
+  padding: 2rem 1.25rem;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.done-state h2 {
+  margin: 0;
+}
+
+.done-state p {
+  margin: 0.8rem 0 1.25rem;
+  color: rgba(239, 242, 255, 0.82);
+}
+
+.done-state button {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.75rem 1.2rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #52befc 0%, #6ef2d8 100%);
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .swipe-page {
+    padding: 1.4rem 1rem 2rem;
+  }
+
+  .topbar h1 {
+    font-size: 2.4rem;
+  }
+
+  .actions {
+    max-width: 310px;
+  }
+}
